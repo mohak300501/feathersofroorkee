@@ -15,6 +15,7 @@ import {
 import toast from 'react-hot-toast';
 import { parseApiResponse } from '../utils/imageCompressor';
 import { reload } from 'firebase/auth';
+import { formatText } from '../utils/textFormatter';
 
 const WalkDetail = () => {
   const { walkCode } = useParams<{ walkCode: string }>();
@@ -465,7 +466,7 @@ const WalkDetail = () => {
                   BirdWalk Name
                 </span>
                 <h1 className="text-3xl md:text-4xl font-display font-bold text-slate-900 dark:text-white mt-1">
-                  {walk.title || walk.info || 'BirdWalk'}
+                  {walk.title || 'BirdWalk'}
                 </h1>
               </div>
 
@@ -480,11 +481,11 @@ const WalkDetail = () => {
                     {isValidDate ? (
                       <>
                         <p className="font-semibold text-slate-800 dark:text-slate-200 text-sm">
-                          {dateObj.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' })}
+                          {dateObj.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' })}
                         </p>
                         <p className="text-sm text-slate-800 dark:text-slate-200 flex items-center gap-1 mt-0.5">
                           <Clock className="w-3.5 h-3.5" />
-                          {dateObj.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
+                          {dateObj.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' })}
                         </p>
                       </>
                     ) : (
@@ -550,9 +551,10 @@ const WalkDetail = () => {
                   <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300">
                     About this BirdWalk
                   </h3>
-                  <p className="text-slate-600 dark:text-slate-300 whitespace-pre-line leading-relaxed text-sm">
-                    {walk.info}
-                  </p>
+                  <p
+                    className="text-slate-600 dark:text-slate-300 whitespace-pre-line leading-relaxed text-sm"
+                    dangerouslySetInnerHTML={{ __html: formatText(walk.info) }}
+                  />
                 </div>
               )}
             </div>

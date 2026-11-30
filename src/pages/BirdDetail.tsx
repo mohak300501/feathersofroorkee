@@ -19,6 +19,7 @@ import AddBirdPhotoModal from '../components/Bird/AddBirdPhotoModal'
 import AddBirdSightingModal from '../components/Bird/AddBirdSightingModal'
 import { FamilyData } from '../components/Bird/AddBirdModal'
 import { compressImage, readFileAsBase64, parseApiResponse, isSizeLimitError } from '../utils/imageCompressor'
+import { formatText } from '../utils/textFormatter'
 
 const BirdDetail = () => {
   const { commonCode } = useParams<{ commonCode: string }>()
@@ -413,7 +414,11 @@ const BirdDetail = () => {
         </div>
       </div>
 
-      {bird.info && <div className="glass-card p-8 text-lg text-slate-700 dark:text-slate-300 leading-relaxed font-medium max-w-4xl mx-auto"><p className="whitespace-pre-wrap">{bird.info}</p></div>}
+      {bird.info &&
+        <div className="glass-card p-8 text-lg text-slate-700 dark:text-slate-300 leading-relaxed font-medium max-w-4xl mx-auto">
+          <p dangerouslySetInnerHTML={{ __html: formatText(bird.info) }} />
+        </div>
+      }
 
       {user && isAdmin && (
         <div className="flex justify-center gap-4 max-w-4xl mx-auto">

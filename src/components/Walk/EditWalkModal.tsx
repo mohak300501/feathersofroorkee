@@ -3,6 +3,7 @@ import { X, Calendar, MapPin, AlignLeft, Users } from 'lucide-react'
 import { useAuth } from '../../contexts/AuthContext'
 import type { Walk } from '../../interfaces/Walk'
 import { parseApiResponse } from '../../utils/imageCompressor'
+import { istInputToUTC, utcInputToIST } from '../../utils/dateTime';
 
 interface EditWalkModalProps {
   walk: Walk
@@ -13,17 +14,8 @@ interface EditWalkModalProps {
 const EditWalkModal = ({ walk, onClose, onSuccess }: EditWalkModalProps) => {
   const { user } = useAuth();
 
-  // Initialize with existing walk data safely
-  let localISOTime = '';
-  try {
-    const dateObj = new Date(walk.datetime);
-    if (!isNaN(dateObj.getTime())) {
-      const tzOffset = dateObj.getTimezoneOffset() * 60000;
-      localISOTime = new Date(dateObj.getTime() - tzOffset).toISOString().slice(0, 16);
-    }
-  } catch {
-    localISOTime = '';
-  }
+  // Convert the stored UTC datetime into IST for the input.
+  const localISOTime = utcInputToIST(walk.datetime);
 
   const [title, setTitle] = useState(walk.title || '');
   const [info, setInfo] = useState(walk.info || '');
@@ -57,7 +49,7 @@ const EditWalkModal = ({ walk, onClose, onSuccess }: EditWalkModalProps) => {
         walkId: walk._id,
         title,
         info,
-        datetime,
+        datetime: istInputToUTC(datetime),
         location,
         mapPin,
         limit: Number(limit),

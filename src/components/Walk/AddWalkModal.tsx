@@ -2,6 +2,7 @@ import { useState, useRef } from 'react'
 import { X, Upload, Calendar, MapPin, AlignLeft, Users, Image as ImageIcon } from 'lucide-react'
 import { useAuth } from '../../contexts/AuthContext'
 import { compressImage, readFileAsBase64, parseApiResponse, isSizeLimitError } from '../../utils/imageCompressor'
+import { istInputToUTC } from '../../utils/dateTime';
 import toast from 'react-hot-toast'
 
 interface AddWalkModalProps {
@@ -69,7 +70,7 @@ const AddWalkModal = ({ onClose, onSuccess }: AddWalkModalProps) => {
       const payload = {
         title,
         info,
-        datetime,
+        datetime: istInputToUTC(datetime),
         location,
         mapPin,
         limit: Number(limit),

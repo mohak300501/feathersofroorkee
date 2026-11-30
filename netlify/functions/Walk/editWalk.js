@@ -50,10 +50,11 @@ exports.handler = async (event, context) => {
       updateFields.title = title;
     if (info !== undefined)
       updateFields.info = info;
-    if (datetime) {
+    if (datetime !== undefined) {
       const d = new Date(datetime);
-      if (!isNaN(d.getTime()))
-        updateFields.datetime = d;
+      if (isNaN(d.getTime()))
+        return { statusCode: 400, headers, body: JSON.stringify({ error: 'Invalid datetime format' }) };
+      updateFields.datetime = d;
     }
     if (location !== undefined)
       updateFields.location = location;

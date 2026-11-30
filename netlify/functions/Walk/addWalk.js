@@ -47,14 +47,17 @@ exports.handler = async (event, context) => {
     const driveFileId = await uploadFileToDrive(fileData, fileName, contentType, folderId);
     const { imagekitFileId, imagekitFilePath } = await uploadFileToImageKit(fileData, fileName, 'walks');
 
-    const code = `
-      w_
-      ${String(d.getDate()).padStart(2, '0')}
-      ${String(d.getMonth() + 1).padStart(2, '0')}
-      ${String(d.getFullYear()).slice(-2)}_
-      ${String(d.getHours()).padStart(2, '0')}
-      ${String(d.getMinutes()).padStart(2, '0')}
-    `;
+    const istParts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Kolkata',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    }).formatToParts(d);
+    const getPart = (type) => istParts.find((part) => part.type === type)?.value || '';
+    const code = `w_${getPart('day')}${getPart('month')}${getPart('year').slice(-2)}_${getPart('hour')}${getPart('minute')}`;
 
     const walkResult = await db.collection('walks').insertOne({
       walkCode: code,

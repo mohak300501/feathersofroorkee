@@ -21,8 +21,8 @@ const WalkCard = ({ walkCode, title, info, datetime, location, bookedSlots, limi
 
   const imageUrl = featuredPhoto
     ? (featuredPhoto.startsWith('http')
-        ? featuredPhoto
-        : `${import.meta.env.VITE_IMAGEKIT_URL_ENDPOINT}${featuredPhoto}`)
+      ? featuredPhoto
+      : `${import.meta.env.VITE_IMAGEKIT_URL_ENDPOINT}${featuredPhoto}`)
     : null
 
   return (
@@ -69,10 +69,12 @@ const WalkCard = ({ walkCode, title, info, datetime, location, bookedSlots, limi
             <div className="absolute bottom-4 left-4 bg-black/60 backdrop-blur-sm text-white px-3 py-1.5 rounded-lg text-sm font-medium flex flex-col shadow-lg">
               <div className="flex items-center space-x-1.5 mb-1">
                 <CalendarIcon className="h-4 w-4 text-primary-300" />
-                <span>{dateObj.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                <span>
+                  {dateObj.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })}
+                </span>
               </div>
               <div className="text-xs text-slate-300 pl-5">
-                {dateObj.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
+                {dateObj.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' })}
               </div>
             </div>
           )}
