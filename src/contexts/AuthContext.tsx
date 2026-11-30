@@ -33,6 +33,7 @@ interface AuthContextType {
   username: string | null
   userPhoto: string | null
   whatsapp: string | null
+  birdIdBySound: string[]
   optionalInfo: OptionalInfo
   login: (email: string, password: string) => Promise<void>
   signup: (username: string, email: string, password: string) => Promise<void>
@@ -42,6 +43,7 @@ interface AuthContextType {
   resetPassword: (email: string) => Promise<void>
   updateProfile: (newUsername: string, newWhatsapp: string, newOptionalInfo?: OptionalInfo) => Promise<void>
   updateUserPhoto: (photoUrl: string) => void
+  updateBirdIdBySound: (birdId: string, identified: boolean) => Promise<void>
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
@@ -62,6 +64,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [username, setUsername] = useState<string | null>(null);
   const [userPhoto, setUserPhoto] = useState<string | null>(null);
   const [whatsapp, setWhatsapp] = useState<string | null>(null);
+  const [birdIdBySound, setBirdIdBySound] = useState<string[]>([]);
   const [optionalInfo, setOptionalInfo] = useState<OptionalInfo>({
     institution: '',
     designation: '',
@@ -97,6 +100,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUsername(data.user.username);
     setUserPhoto(data.user.userPhoto || null);
     setWhatsapp(data.user.whatsapp);
+    setBirdIdBySound(Array.isArray(data.user.birdIdBySound) ? data.user.birdIdBySound : []);
     setIsAdmin(data.user.userType === 0);
     setOptionalInfo({
       institution: data.user.institution || '',
@@ -131,6 +135,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           setUsername(null);
           setUserPhoto(null);
           setWhatsapp(null);
+          setBirdIdBySound([]);
           setIsAdmin(false);
           setOptionalInfo({
             institution: '',
@@ -148,6 +153,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setUsername(null);
         setUserPhoto(null);
         setWhatsapp(null);
+        setBirdIdBySound([]);
         setOptionalInfo({
           institution: '',
           designation: '',
@@ -312,6 +318,38 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const updateUserPhoto = (photoUrl: string) => setUserPhoto(photoUrl)
 
+  const updateBirdIdBySound = async (birdId: string, identified: boolean) => {
+    if (!user) throw new Error('Not authenticated');
+
+    try {
+      const token = await user.getIdToken();
+      const response = await fetch('/api/General/updateBirdIdBySound', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ birdId, identified })
+      });
+      const data = await response.json();
+      if (!response.ok || !data.success) {
+        throw new Error(
+          typeof data.error === 'string'
+            ? data.error
+            : `Unable to update bird identification (HTTP ${response.status}).`
+        );
+      }
+
+      setBirdIdBySound(current => {
+        if (identified) {
+          return current.includes(birdId) ? current : [...current, birdId];
+        }
+        return current.filter(id => id !== birdId);
+      });
+    } catch (error) {
+      console.error('Bird sound identification update error:', error);
+      toast.error(error instanceof Error ? error.message : 'Unable to update bird identification.');
+      throw error;
+    }
+  };
+
   const value = {
     user,
     loading,
@@ -319,6 +357,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     username,
     userPhoto,
     whatsapp,
+    birdIdBySound,
     optionalInfo,
     login,
     signup,
@@ -327,7 +366,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     logout,
     resetPassword,
     updateProfile,
-    updateUserPhoto
+    updateUserPhoto,
+    updateBirdIdBySound
   }
 
   return (

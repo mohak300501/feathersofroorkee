@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { DEPT_MAP } from '../utils/dept_map';
-import { User, Mail, Phone, Save, Camera, CheckCircle } from 'lucide-react';
+import { User, Mail, Phone, Save, Camera, CheckCircle, Ear } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { compressImage } from '../utils/imageCompressor';
 import { reload } from 'firebase/auth';
@@ -242,8 +242,7 @@ const Profile = () => {
                       Email address not verified
                     </p>
                     <p className="mt-1 text-sm text-red-700 dark:text-red-400">
-                      Please verify your email address. Email verification is required
-                      to register for BirdWalks.
+                      Please verify your email address.
                     </p>
                   </div>
 
@@ -266,7 +265,7 @@ const Profile = () => {
                       Email address verified
                     </p>
                     <p className="mt-1 text-xs text-green-700 dark:text-green-400">
-                      Your email address has been already verified.
+                      Your email address has been verified.
                     </p>
                   </div>
                 </div>

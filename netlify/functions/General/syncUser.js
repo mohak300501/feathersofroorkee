@@ -76,7 +76,12 @@ exports.handler = async (event, context) => {
     }
 
     // 7. Update the existing user or create a new one.
-    const updateFields = { email: email.trim() };
+    const updateFields = {
+      email: email.trim(),
+      birdIdBySound: Array.isArray(existingUser?.birdIdBySound)
+        ? existingUser.birdIdBySound
+        : []
+    };
     if (hasUsername) { updateFields.username = trimmedUsername; }
     await users.updateOne(
       { uid },
@@ -117,7 +122,8 @@ exports.handler = async (event, context) => {
           department: userDoc.department || '',
           year: userDoc.year || '',
           age: userDoc.age ?? null,
-          gender: userDoc.gender || ''
+          gender: userDoc.gender || '',
+          birdIdBySound: Array.isArray(userDoc.birdIdBySound) ? userDoc.birdIdBySound : []
         }
       })
     };
