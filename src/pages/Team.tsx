@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { UserRound } from 'lucide-react'
+import UsernameLink from '../components/General/UsernameLink'
 import LoadingSpinner from '../components/General/LoadingSpinner'
 
 interface TeamMember {
@@ -60,7 +61,7 @@ const Team = () => {
                     )}
                   </div>
                   <div className="px-5 py-4">
-                    <h3 className="text-lg font-semibold text-slate-900 dark:text-white">@{member.username}</h3>
+                    <h3 className="text-lg font-semibold text-slate-900 dark:text-white"><UsernameLink username={member.username} /></h3>
                   </div>
                 </article>
               )

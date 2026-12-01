@@ -6,6 +6,7 @@ import {
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { useAuth } from '../contexts/AuthContext'
+import UsernameLink from '../components/General/UsernameLink'
 import AddBinocModal from '../components/Binoculars/AddBinocModal'
 import EditBinocModal from '../components/Binoculars/EditBinocModal'
 import ScanModal from '../components/Binoculars/ScanBinocModal'
@@ -348,7 +349,7 @@ const Binoculars = () => {
                   <td className="px-4 py-4">
                     <span className="inline-flex items-center gap-2 text-slate-700 dark:text-slate-200">
                       <User className="h-4 w-4 text-slate-400" />
-                      {tx.username}
+                      <UsernameLink username={tx.username} />
                     </span>
                   </td>
                   <td className="px-4 py-4 font-medium text-slate-700 dark:text-slate-200">{tx.physicalId}</td>

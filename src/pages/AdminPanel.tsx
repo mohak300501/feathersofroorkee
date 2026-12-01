@@ -5,6 +5,7 @@ import { Plus, Trash2, Settings, Edit2, X, FolderTree, Users, Upload, Download }
 import toast from 'react-hot-toast'
 import { userTypes, type UserType } from '../utils/userTypes'
 import { IUCN_STATUS_MAP } from '../utils/iucn_map'
+import UsernameLink from '../components/General/UsernameLink'
 
 const birdCsvHeaders = ['commonName', 'scientificName', 'familyId', 'iucnStatus', 'isMigratory', 'info']
 const familyCsvHeaders = ['familyName', 'familyOf', 'taxoPos']
@@ -684,7 +685,7 @@ const AdminPanel = () => {
               <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
                 {users.map((u) => (
                   <tr key={u.uid} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-700 dark:text-slate-300">@{u.username}</td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-700 dark:text-slate-300"><UsernameLink username={u.username} /></td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600 dark:text-slate-400">{u.email}</td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600 dark:text-slate-400">{u.whatsapp}</td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-center text-slate-600 dark:text-slate-400">

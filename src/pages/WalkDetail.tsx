@@ -16,6 +16,7 @@ import toast from 'react-hot-toast';
 import { parseApiResponse } from '../utils/imageCompressor';
 import { reload } from 'firebase/auth';
 import { formatText } from '../utils/textFormatter';
+import UsernameLink from '../components/General/UsernameLink'
 
 const WalkDetail = () => {
   const { walkCode } = useParams<{ walkCode: string }>();
@@ -650,7 +651,7 @@ const WalkDetail = () => {
                 {registeredParticipants.map((participant, index) => (
                   <tr key={`${participant.username}-${index}`} className="text-slate-700 dark:text-slate-300">
                     <td className="px-4 py-3">{index + 1}</td>
-                    <td className="px-4 py-3">{participant.username}</td>
+                    <td className="px-4 py-3"><UsernameLink username={participant.username} /></td>
                     <td className="px-4 py-3">{participant.whatsapp}</td>
                     <td className="px-4 py-3">{participant.slots}</td>
                   </tr>

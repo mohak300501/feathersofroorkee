@@ -4,6 +4,7 @@ import { format } from 'date-fns'
 import { useAuth } from '../../contexts/AuthContext'
 import toast from 'react-hot-toast'
 import type { BirdPhoto } from '../../interfaces/BirdPhoto'
+import UsernameLink from '../General/UsernameLink'
 
 interface BirdPhotoCardProps extends BirdPhoto {
   onDelete: (photoId: string) => Promise<void>
@@ -148,7 +149,7 @@ const BirdPhotoCard = ({
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-400 min-w-0">
               <User className="h-4 w-4 shrink-0 text-slate-400" />
-              <span className="text-primary-600 dark:text-primary-400 truncate">@{username}</span>
+              <UsernameLink username={username} className="text-primary-600 dark:text-primary-400 truncate" />
             </div>
             <button type="button" onClick={handleHeart} className="flex items-center gap-1.5 text-red-500 transition-colors" title={hasHearted ? "Remove heart" : "Give a heart"}>
               <Heart className={`h-5 w-5 ${user ? 'hover:fill-current' : ''} ${hasHearted ? 'fill-current' : ''}`} />
@@ -210,7 +211,7 @@ const BirdPhotoCard = ({
                   </div>
                   <div>
                     <div className="font-semibold">Added by</div>
-                    <div>{username}</div>
+                    <UsernameLink username={username} />
                   </div>
                   <div>
                     <div className="font-semibold">Info</div>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import LoadingSpinner from '../components/General/LoadingSpinner'
 import { Trophy, Medal, Camera } from 'lucide-react'
+import UsernameLink from '../components/General/UsernameLink'
 
 interface Leader {
   userId: string
@@ -77,7 +78,7 @@ const LeaderBoard = () => {
                   </div>
                 </div>
                 <div className="glass-card w-full text-center p-6 bg-gradient-to-b from-white/80 to-slate-100/80 dark:from-dark-surface/80 dark:to-slate-800/80 transform transition hover:-translate-y-2 duration-300">
-                  <h3 className="font-bold text-xl text-slate-800 dark:text-slate-200 truncate w-full">{top3[1].username}</h3>
+                  <h3 className="font-bold text-xl text-slate-800 dark:text-slate-200 truncate w-full"><UsernameLink username={top3[1].username} /></h3>
                   <div className="mt-2 flex items-center justify-center space-x-1.5 text-slate-600 dark:text-slate-300 font-semibold">
                     <Camera className="h-4 w-4" />
                     <span>{top3[1].count} Photos</span>
@@ -98,7 +99,7 @@ const LeaderBoard = () => {
                   </div>
                 </div>
                 <div className="glass-card w-full text-center p-8 bg-gradient-to-b from-yellow-50/90 to-yellow-100/50 dark:from-yellow-900/20 dark:to-dark-surface/90 border-yellow-200/50 dark:border-yellow-700/30 transform transition hover:-translate-y-2 duration-300 scale-105">
-                  <h3 className="font-display font-bold text-2xl text-yellow-900 dark:text-yellow-400 truncate w-full">{top3[0].username}</h3>
+                  <h3 className="font-display font-bold text-2xl text-yellow-900 dark:text-yellow-400 truncate w-full"><UsernameLink username={top3[0].username} /></h3>
                   <div className="mt-3 flex items-center justify-center space-x-2 text-yellow-700 dark:text-yellow-500 font-bold text-lg">
                     <Camera className="h-5 w-5" />
                     <span>{top3[0].count} Photos</span>
@@ -119,7 +120,7 @@ const LeaderBoard = () => {
                   </div>
                 </div>
                 <div className="glass-card w-full text-center p-6 bg-gradient-to-b from-white/80 to-orange-50/80 dark:from-dark-surface/80 dark:to-orange-900/10 transform transition hover:-translate-y-2 duration-300">
-                  <h3 className="font-bold text-xl text-slate-800 dark:text-slate-200 truncate w-full">{top3[2].username}</h3>
+                  <h3 className="font-bold text-xl text-slate-800 dark:text-slate-200 truncate w-full"><UsernameLink username={top3[2].username} /></h3>
                   <div className="mt-2 flex items-center justify-center space-x-1.5 text-primary-600 dark:text-primary-400 font-semibold">
                     <Camera className="h-4 w-4" />
                     <span>{top3[2].count} Photos</span>
@@ -143,7 +144,7 @@ const LeaderBoard = () => {
                         {leader.username.charAt(0).toUpperCase()}
                       </div>
                       <div className="font-semibold text-lg text-slate-800 dark:text-slate-200">
-                        {leader.username}
+                        <UsernameLink username={leader.username} />
                       </div>
                     </div>
                     <div className="flex items-center space-x-2 bg-primary-50 dark:bg-primary-900/20 px-4 py-2 rounded-xl text-primary-700 dark:text-primary-400 font-medium">

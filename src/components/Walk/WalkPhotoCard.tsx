@@ -4,6 +4,7 @@ import { format } from 'date-fns'
 import type { WalkPhoto } from '../../interfaces/Walk'
 import { useAuth } from '../../contexts/AuthContext'
 import EditWalkPhotoModal from './EditWalkPhotoModal'
+import UsernameLink from '../General/UsernameLink'
 
 export interface WalkPhotoCardProps {
   photo: WalkPhoto
@@ -99,7 +100,7 @@ const WalkPhotoCard = ({ photo, onEditPhoto, onDeletePhoto }: WalkPhotoCardProps
           {photo.username && (
             <div className="flex items-center space-x-2 mt-3 pt-3 border-t border-slate-100 dark:border-slate-700 text-sm font-medium text-slate-500 dark:text-slate-400">
               <User className="h-4 w-4 shrink-0 text-slate-400" />
-              <span className="text-primary-600 dark:text-primary-400">@{photo.username}</span>
+              <UsernameLink username={photo.username} className="text-primary-600 dark:text-primary-400" />
             </div>
           )}
           {photo.addedAt && (
@@ -143,7 +144,7 @@ const WalkPhotoCard = ({ photo, onEditPhoto, onDeletePhoto }: WalkPhotoCardProps
                 {photo.username && (
                   <div>
                     <p className="text-sm text-slate-500 dark:text-slate-400 mb-1">Shared by</p>
-                    <p className="font-bold text-lg text-slate-800 dark:text-white">@{photo.username}</p>
+                    <UsernameLink username={photo.username} className="font-bold text-lg text-slate-800 dark:text-white" />
                   </div>
                 )}
                 <button onClick={() => setIsModalOpen(false)} className="p-2 bg-slate-100 dark:bg-slate-800 rounded-full hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors shrink-0">

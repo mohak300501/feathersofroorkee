@@ -1,6 +1,7 @@
 import { Plus, Edit2, Trash2 } from 'lucide-react'
 import { format } from 'date-fns'
 import type { BirdSighting } from '../../interfaces/BirdSighting'
+import UsernameLink from '../General/UsernameLink'
 
 interface BirdSightingsProps {
   sightings: BirdSighting[]
@@ -51,7 +52,7 @@ const BirdSightings = ({ sightings, user, isAdmin, onAddSighting, onCoordinateCl
               {sorted.map((sighting, index) => (
                 <tr key={sighting.sightingId} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
                   <td className="px-4 py-4 text-slate-600 dark:text-slate-400">{sorted.length - index}</td>
-                  <td className="px-4 py-4 font-medium text-slate-800 dark:text-slate-200">{sighting.username}</td>
+                  <td className="px-4 py-4 font-medium text-slate-800 dark:text-slate-200"><UsernameLink username={sighting.username} /></td>
                   <td className="px-4 py-4 text-slate-600 dark:text-slate-400">{sighting.location}</td>
                   <td className="px-4 py-4">
                     <button onClick={() => onCoordinateClick(sighting.sightingId)} className="text-primary-600 dark:text-primary-400 hover:underline whitespace-nowrap">

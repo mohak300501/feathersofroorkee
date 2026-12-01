@@ -6,6 +6,7 @@ import { useAuth } from '../../contexts/AuthContext'
 import type { WalkExperience } from '../../interfaces/Walk'
 import WalkExperienceModal from './WalkExperienceModal'
 import toast from 'react-hot-toast'
+import UsernameLink from '../General/UsernameLink'
 
 interface WalkExperiencesProps {
   experiences: WalkExperience[]
@@ -72,7 +73,7 @@ const WalkExperiences = ({ experiences, onAddExperience, onEditExperience, onDel
                   <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-4 text-sm text-slate-500 dark:text-slate-400">
                     <span className="inline-flex items-center gap-2 font-medium text-primary-600 dark:text-primary-400">
                       <User className="w-4 h-4 shrink-0 text-slate-400" />
-                      <span className="text-primary-600 dark:text-primary-400">@{experience.username}</span>
+                      <UsernameLink username={experience.username} className="text-primary-600 dark:text-primary-400" />
                     </span>
                     {hasValidDate && (
                       <time

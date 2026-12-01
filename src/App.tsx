@@ -26,6 +26,7 @@ const Projects = lazy(() => import('./pages/Projects'))
 const Events = lazy(() => import('./pages/Events'))
 const Stats = lazy(() => import('./pages/Stats'))
 const Profile = lazy(() => import('./pages/Profile'))
+const PublicProfile = lazy(() => import('./pages/PublicProfile'))
 
 function App() {
   useEffect(() => {
@@ -62,6 +63,7 @@ function App() {
             <Route path="/projects" element={<Projects />} />
             <Route path="/events" element={<Events />} />
             <Route path="/stats" element={<Stats />} />
+            <Route path="/profile/:username" element={<PublicProfile />} />
             <Route path="/about" element={<About />} />
             <Route path="/team" element={<Team />} />
             <Route path="/guidelines" element={<Guidelines />} />
